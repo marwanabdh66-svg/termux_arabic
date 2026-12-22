@@ -66,13 +66,21 @@ jobs:
           unzip -Z1 "$APK" | grep -Fx 'lib/arm64-v8a/libtermux-bootstrap.so'
           unzip -Z1 "$APK" | grep -Fx 'lib/armeabi-v7a/libtermux-bootstrap.so'
 
+      - name: Enable KVM for Android emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
       - name: Android 9 emulator launch test
+        timeout-minutes: 12
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 28
           arch: x86_64
           target: default
           profile: pixel_2
+          emulator-boot-timeout: 300
           disable-animations: true
           script: |
             set -Eeuo pipefail
