@@ -129,8 +129,6 @@ ar.mkdir(parents=True, exist_ok=True)
     <string name="termux_plugin_error_notifications_enabled_on">إظهار التنبيهات والإشعارات الخاصة بأخطاء الإضافات. (افتراضي)</string>
     <string name="termux_crash_report_notifications_enabled_off">إيقاف إشعارات تقارير الأعطال.</string>
     <string name="termux_crash_report_notifications_enabled_on">إظهار إشعارات تقارير الأعطال. (افتراضي)</string>
-    <string name="termux_terminal_io_preferences_title">إدخال وإخراج الطرفية</string>
-    <string name="termux_terminal_io_preferences_summary">إعدادات إدخال وإخراج الطرفية</string>
     <string name="termux_soft_keyboard_enabled_off">سيتم إيقاف لوحة المفاتيح على الشاشة.</string>
     <string name="termux_soft_keyboard_enabled_on">سيتم تفعيل لوحة المفاتيح على الشاشة. (افتراضي)</string>
     <string name="termux_soft_keyboard_enabled_only_if_no_hardware_title">تفعيل لوحة المفاتيح عند عدم وجود لوحة فعلية فقط</string>
@@ -139,8 +137,6 @@ ar.mkdir(parents=True, exist_ok=True)
     <string name="termux_terminal_view_terminal_margin_adjustment_title">ضبط هوامش الطرفية</string>
     <string name="termux_terminal_view_terminal_margin_adjustment_off">سيتم إيقاف ضبط هوامش الطرفية.</string>
     <string name="termux_terminal_view_terminal_margin_adjustment_on">سيتم تفعيل ضبط الهوامش لمحاولة حل مشكلة تغطية لوحة المفاتيح لبعض أزرار الطرفية. أوقفه إذا تسبب في وميض الشاشة. (افتراضي)</string>
-    <string name="about_preference_title">حول التطبيق</string>
-    <string name="donate_preference_title">دعم المشروع</string>
 </resources>
 """, encoding="utf-8")
 # Validate the generated XML and ensure every translated key exists upstream.
