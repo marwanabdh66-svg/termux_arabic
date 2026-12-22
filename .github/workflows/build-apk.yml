@@ -1,0 +1,61 @@
+name: Build Termux Arabic APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-apk.yml"
+      - "scripts/**"
+      - "android-overlay/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Checkout upstream Termux source
+        uses: actions/checkout@v4
+        with:
+          repository: termux/termux-app
+          ref: master
+          path: upstream/termux-app
+
+      - name: Apply Arabic branding overlay
+        run: |
+          python3 scripts/apply-arabic-overlay.py upstream/termux-app
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build debug APK
+        working-directory: upstream/termux-app
+        env:
+          TERMUX_PACKAGE_VARIANT: apt-android-7
+          TERMUX_SPLIT_APKS_FOR_DEBUG_BUILDS: "0"
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon :app:assembleDebug
+
+      - name: Verify APK exists
+        run: |
+          find upstream/termux-app/app/build/outputs/apk -type f -name '*.apk' -print -quit | grep -q .
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: termux-arabic-debug-apk
+          path: upstream/termux-app/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          retention-days: 14
