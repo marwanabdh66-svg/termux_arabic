@@ -9,7 +9,7 @@ This project must provide a real Android terminal and real Linux userland packag
 - Terminal emulator view: upstream Termux terminal-view component.
 - Shared Android integration: upstream termux-shared component.
 - Package bootstrap: upstream apt-based Termux bootstrap for the selected Android ABI.
-- Minimum Android target: Android 7.0 (API 24), subject to upstream compatibility.
+- Minimum Android version in the current upstream build: Android 5.1 (API 21); confirm on-device behavior for the target Android 9 device.
 
 ## Rebranding and compliance
 1. Preserve upstream license and copyright notices.
@@ -27,4 +27,9 @@ This project must provide a real Android terminal and real Linux userland packag
 6. Add optional quality-of-life features only after the core shell passes those tests.
 
 ## Current repository status
-The repository currently contains project documentation only. No APK has been built, and no Android shell implementation is claimed yet.
+- The CI pipeline checks out the complete upstream Termux Android application and builds a real debug APK.
+- The Arabic overlay changes application branding, enables Android RTL, and supplies Arabic Android string resources.
+- The APK uses the upstream terminal engine and bootstrap; this is not a simulated terminal.
+- The current package identifier remains `com.termux` to preserve compatibility with the upstream bootstrap. It cannot be installed side-by-side with the official Termux app.
+- The debug build has succeeded in earlier CI runs. Later translation/validation changes are being rebuilt separately.
+- No physical-device test on the target Galaxy S8 has been recorded yet; do not describe the project as release-ready.
