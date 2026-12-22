@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: termux/termux-app
-          ref: master
+          ref: e61a5bec9cb0a4b69476c35d08381a3ab94c6c4d
           path: upstream/termux-app
 
       - name: Apply Arabic branding overlay
@@ -50,9 +50,20 @@ jobs:
           chmod +x ./gradlew
           ./gradlew --no-daemon :app:assembleDebug
 
-      - name: Verify APK exists
+      - name: Verify APK metadata, signature, and native architectures
         run: |
-          find upstream/termux-app/app/build/outputs/apk -type f -name '*.apk' -print -quit | grep -q .
+          set -Eeuo pipefail
+          APK="$(find upstream/termux-app/app/build/outputs/apk -type f -name '*.apk' -print -quit)"
+          test -n "$APK"
+          AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
+          APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          "$AAPT" dump badging "$APK" > /tmp/termux-arabic-badging.txt
+          grep -F "package: name='com.termux'" /tmp/termux-arabic-badging.txt
+          grep -F "application-label:'ترمكس عربي'" /tmp/termux-arabic-badging.txt
+          "$APKSIGNER" verify --verbose "$APK"
+          unzip -tq "$APK"
+          unzip -Z1 "$APK" | grep -Fx 'lib/arm64-v8a/libtermux-bootstrap.so'
+          unzip -Z1 "$APK" | grep -Fx 'lib/armeabi-v7a/libtermux-bootstrap.so'
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
