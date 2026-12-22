@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Apply a conservative Arabic brand overlay to a checked-out Termux source tree."""
 from pathlib import Path
+from collections import Counter
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -146,13 +147,40 @@ except ET.ParseError as exc:
     raise SystemExit(f"ملف الترجمة العربية غير صالح XML: {exc}")
 upstream_keys = set(re.findall(r'<string\s+name="([^"]+)"', s))
 overlay_names = [item.attrib.get("name") for item in overlay_root.findall("string")]
-duplicates = sorted({key for key in overlay_names if overlay_names.count(key) > 1})
+counts = Counter(overlay_names)
+duplicates = sorted(key for key, count in counts.items() if count > 1)
 if duplicates:
     raise SystemExit("مفاتيح ترجمة مكررة: " + ", ".join(duplicates))
 overlay_keys = set(overlay_names)
 unknown_keys = sorted(key for key in overlay_keys if key not in upstream_keys)
 if unknown_keys:
     raise SystemExit("مفاتيح ترجمة غير موجودة في المصدر: " + ", ".join(unknown_keys))
+
+# Keep Android format arguments compatible with the upstream resource.
+upstream_strings = {
+    match.group(1): match.group(2)
+    for match in re.finditer(
+        r'<string\s+name="([^"]+)"[^>]*>(.*?)</string>', s, re.DOTALL
+    )
+}
+placeholder_pattern = re.compile(r"%(?!%)(?:[0-9]+\$)?[a-zA-Z]")
+placeholder_errors = []
+for item in overlay_root.findall("string"):
+    key = item.attrib["name"]
+    translated_value = "".join(item.itertext())
+    source_value = upstream_strings.get(key, "")
+    translated_args = Counter(placeholder_pattern.findall(translated_value))
+    source_args = Counter(placeholder_pattern.findall(source_value))
+    if translated_args != source_args:
+        placeholder_errors.append(
+            f"{key}: العربية={dict(translated_args)}، المصدر={dict(source_args)}"
+        )
+if placeholder_errors:
+    raise SystemExit(
+        "اختلاف معاملات التنسيق في الترجمات:\\n" + "\\n".join(placeholder_errors)
+    )
+
 print(f"تم التحقق من XML ومن {len(overlay_keys)} مفتاح ترجمة عربية دون تكرار.")
+print("تم التحقق أيضًا من تطابق معاملات التنسيق مع المصدر الأصلي.")
 print("تم تطبيق اسم التطبيق وترجمة مجموعة من الأوامر الأساسية.")
 print("بقية النصوص غير المترجمة ستظهر بلغة المصدر حتى تكتمل ترجمتها.")
