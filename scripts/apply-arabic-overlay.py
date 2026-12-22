@@ -190,5 +190,116 @@ if placeholder_errors:
 
 print(f"تم التحقق من XML ومن {len(overlay_keys)} مفتاح ترجمة عربية دون تكرار.")
 print("تم التحقق أيضًا من تطابق معاملات التنسيق مع المصدر الأصلي.")
+
+# Translate resources owned by the shared UI and terminal selection modules too.
+extra_overlays = {
+    "termux-shared": """<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_directory_absolute_path">المسار المطلق لمجلد %1$s: "%2$s"</string>
+    <string name="error_app_not_installed_or_disabled_warning">التطبيق %1$s (%2$s) غير مثبت أو معطّل.</string>
+    <string name="error_get_package_context_failed_title">تعذر الحصول على سياق الحزمة</string>
+    <string name="error_get_package_context_failed_message">تعذر الحصول على سياق الحزمة "%1$s". قد يكون التطبيق غير مثبت أو أن توقيع ملف APK الخاص به يختلف عن توقيع التطبيق الحالي.</string>
+    <string name="error_get_package_context_failed_help_url_message">راجع %1$s لمزيد من التفاصيل.</string>
+    <string name="error_get_component_state_failed">تعذر الحصول على حالة المكوّن %1$s/%2$s</string>
+    <string name="error_enable_component_failed">تعذر تفعيل المكوّن %1$s/%2$s</string>
+    <string name="error_disable_component_failed">تعذر إيقاف المكوّن %1$s/%2$s</string>
+    <string name="message_sudo_please_grant_permissions">يرجى منح الأذونات المطلوبة.</string>
+    <string name="error_failed_to_request_permissions">تعذر طلب الأذونات، رمز الطلب %1$d: %2$s</string>
+    <string name="error_attempted_to_check_for_permissions_not_requested">محاولة التحقق من أذونات غير مطلوبة في ملف Manifest: %1$s</string>
+    <string name="error_attempted_to_ask_for_permissions_not_requested">محاولة طلب أذونات غير مدرجة في ملف Manifest: %1$s</string>
+    <string name="error_has_not_requested_legacy_external_storage">الحزمة "%1$s" تستهدف targetSdkVersion %2$d وتعمل على Android SDK %3$d، لكنها لم تفعّل requestLegacyExternalStorage في ملف Manifest.</string>
+    <string name="msg_requires_dump_and_package_usage_stats_permissions">يتطلب إذني DUMP وPACKAGE_USAGE_STATS.</string>
+    <string name="error_display_over_other_apps_permission_not_granted">يحتاج %1$s إلى إذن "الظهور فوق التطبيقات" لبدء الأنشطة والخدمات من الخلفية على Android 10 أو أحدث. امنح الإذن من إعدادات Android ← التطبيقات ← %1$s ← متقدم ← الظهور فوق التطبيقات. قد يختلف اسم الإذن حسب الجهاز.</string>
+    <string name="error_allow_external_apps_ungranted">يتطلب %1$s ضبط الخاصية allow-external-apps على true في الملف %2$s.</string>
+    <string name="title_report_text">نص التقرير</string>
+    <string name="msg_report_truncated">**تم اختصار التقرير**\n\nالتقرير كبير جدًا لعرضه هنا. استخدم خيار "حفظ في ملف" من قائمة الخيارات (النقاط الثلاث أعلى اليمين)، ثم افتحه في تطبيق تحرير نصوص خارجي.\n\n##\n\n</string>
+    <string name="title_share_with">مشاركة باستخدام</string>
+    <string name="title_open_url_with">فتح الرابط باستخدام</string>
+    <string name="msg_storage_permission_not_granted">لم يتم منح إذن الوصول إلى مساحة التخزين.</string>
+    <string name="msg_file_saved_successfully">تم حفظ الملف %1$s بنجاح في "%2$s".</string>
+    <string name="error_sending_sigkill_to_process">تم إرسال SIGKILL إلى العملية بناءً على طلب المستخدم أو لأن Android ينهي خدمة التنفيذ.</string>
+    <string name="error_executable_unset">لم يتم تحديد الملف التنفيذي "%1$s" لأمر الصدفة.</string>
+    <string name="error_execution_cancelled">تم إلغاء التنفيذ لأن خدمة التنفيذ يجري إيقافها.</string>
+    <string name="error_failed_to_execute_termux_session_command">تعذر تنفيذ أمر جلسة ترمكس: "%1$s".</string>
+    <string name="error_failed_to_execute_app_shell_command">تعذر تنفيذ أمر صدفة التطبيق: "%1$s".</string>
+    <string name="error_exception_received_while_executing_termux_session_command">حدث استثناء أثناء تنفيذ أمر جلسة ترمكس "%1$s".\nالاستثناء: %2$s</string>
+    <string name="error_exception_received_while_executing_app_shell_command">حدث استثناء أثناء تنفيذ أمر صدفة التطبيق "%1$s".\nالاستثناء: %2$s</string>
+    <string name="msg_report_issue">إذا أردت الإبلاغ عن هذه المشكلة، فانسخ نصها من قائمة الخيارات (النقاط الثلاث أعلى اليمين)، ثم أرسل بلاغًا عبر أحد الروابط التالية.\n\nإذا كنت تبلغ عن تعطل تطبيق ترمكس، فاذكر ما كنت تفعله قبل حدوثه وكيفية إعادة المشكلة إن أمكن.\n\nانشر المشكلة في مستودع GitHub الخاص بالمكوّن المعني. قد تُغلق البلاغات التي تحتوي على لقطات شاشة بدل النص المنسوخ أو ملف التقرير تلقائيًا. يمكنك حذف معلومات الجهاز التي لا ترغب في مشاركتها.\n\nلا نقدم دعمًا لأدوات أو نصوص الاختراق. راجع %1$s/wiki/Hacking للتفاصيل.</string>
+    <string name="msg_termux_app_required_by_app">يتطلب التطبيق %1$s وجود ترمكس عربي لتشغيل أوامر الطرفية.</string>
+    <string name="error_termux_app_package_context_not_accessible">تعذر الوصول إلى سياق حزمة تطبيق ترمكس عربي.</string>
+    <string name="error_termux_prefix_dir_path_not_accessible">تعذر على التطبيق %1$s الوصول إلى مجلد $PREFIX الخاص بترمكس عربي. قد يكون التطبيق غير مثبت أو لم تتم تهيئته، أو قد يختلف توقيع APK بين التطبيقين. كما قد يكون مجلد $PREFIX في المسار "/data/data/com.termux/files/usr" غير موجود أو لا يملك أذونات القراءة والكتابة والتنفيذ.</string>
+    <string name="action_yes">نعم</string>
+    <string name="action_no">لا</string>
+    <string name="action_copy">نسخ</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_save_to_file">حفظ في ملف</string>
+    <string name="msg_storage_permission_granted_on_request">منح المستخدم إذن التخزين عند الطلب.</string>
+    <string name="msg_storage_permission_not_granted_on_request">لم يمنح المستخدم إذن التخزين عند الطلب.</string>
+    <string name="action_enable_launcher_icon">تفعيل أيقونة التطبيق</string>
+    <string name="action_disable_launcher_icon">إيقاف أيقونة التطبيق</string>
+    <string name="msg_enabling_launcher_icon">جارٍ تفعيل أيقونة تشغيل التطبيق %1$s</string>
+    <string name="msg_disabling_launcher_icon">جارٍ إيقاف أيقونة تشغيل التطبيق %1$s</string>
+    <string name="setting_launcher_icon_title">أيقونة التطبيق مفعّلة</string>
+    <string name="setting_launcher_icon_enabled_off">سيتم إيقاف أيقونة التطبيق.</string>
+    <string name="setting_launcher_icon_enabled_on">سيتم تفعيل أيقونة التطبيق. (افتراضي)</string>
+    <string name="log_level_title">مستوى السجل</string>
+    <string name="log_level_off">إيقاف</string>
+    <string name="log_level_normal">عادي</string>
+    <string name="log_level_debug">تصحيح الأخطاء</string>
+    <string name="log_level_verbose">تفصيلي</string>
+    <string name="log_level_unknown">غير معروف</string>
+    <string name="log_level_value">تم ضبط مستوى سجل النظام على "%1$s".</string>
+</resources>
+""",
+    "terminal-view": """<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="paste_text">لصق</string>
+    <string name="copy_text">نسخ</string>
+    <string name="text_selection_more">المزيد…</string>
+</resources>
+"""
+}
+
+for module, xml_content in extra_overlays.items():
+    source_file = root / module / "src/main/res/values/strings.xml"
+    if not source_file.is_file():
+        raise SystemExit(f"لم يتم العثور على موارد المصدر للوحدة: {module}")
+    overlay_dir = root / module / "src/main/res/values-ar"
+    overlay_dir.mkdir(parents=True, exist_ok=True)
+    overlay_file = overlay_dir / "strings.xml"
+    overlay_file.write_text(xml_content, encoding="utf-8")
+    try:
+        module_overlay = ET.parse(overlay_file).getroot()
+    except ET.ParseError as exc:
+        raise SystemExit(f"ملف الترجمة العربية للوحدة {module} غير صالح XML: {exc}")
+    source_text = source_file.read_text(encoding="utf-8")
+    source_map = {
+        match.group(1): match.group(2)
+        for match in re.finditer(
+            r'<string\\s+name="([^"]+)"[^>]*>(.*?)</string>', source_text, re.DOTALL
+        )
+    }
+    module_names = [item.attrib.get("name") for item in module_overlay.findall("string")]
+    module_counts = Counter(module_names)
+    module_duplicates = sorted(key for key, count in module_counts.items() if count > 1)
+    if module_duplicates:
+        raise SystemExit(f"مفاتيح مكررة في {module}: " + ", ".join(module_duplicates))
+    module_unknown = sorted(key for key in module_names if key not in source_map)
+    if module_unknown:
+        raise SystemExit(f"مفاتيح غير موجودة في مصدر {module}: " + ", ".join(module_unknown))
+    module_placeholder_errors = []
+    for item in module_overlay.findall("string"):
+        key = item.attrib["name"]
+        translated_value = "".join(item.itertext())
+        source_value = source_map.get(key, "")
+        if Counter(placeholder_pattern.findall(translated_value)) != Counter(placeholder_pattern.findall(source_value)):
+            module_placeholder_errors.append(key)
+    if module_placeholder_errors:
+        raise SystemExit(
+            f"اختلاف معاملات التنسيق في {module}: " + ", ".join(module_placeholder_errors)
+        )
+    print(f"تم التحقق من {len(module_names)} ترجمة عربية في الوحدة {module} دون أخطاء.")
+
 print("تم تطبيق اسم التطبيق وترجمة مجموعة من الأوامر الأساسية.")
 print("بقية النصوص غير المترجمة ستظهر بلغة المصدر حتى تكتمل ترجمتها.")
