@@ -66,6 +66,14 @@ jobs:
           unzip -Z1 "$APK" | grep -Fx 'lib/arm64-v8a/libtermux-bootstrap.so'
           unzip -Z1 "$APK" | grep -Fx 'lib/armeabi-v7a/libtermux-bootstrap.so'
 
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: termux-arabic-debug-apk
+          path: upstream/termux-app/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Enable KVM for Android emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -89,12 +97,7 @@ jobs:
             sleep 15
             adb shell pidof com.termux
             adb shell dumpsys activity activities | grep -F 'com.termux/.app.TermuxActivity'
-            for attempt in $(seq 1 60); do
-              if adb shell run-as com.termux test -x /data/user/0/com.termux/files/usr/bin/bash >/dev/null 2>&1; then
-                break
-              fi
-              sleep 2
-            done
+            for attempt in $(seq 1 60); do if adb shell run-as com.termux test -x /data/user/0/com.termux/files/usr/bin/bash >/dev/null 2>&1; then break; fi; sleep 2; done
             adb shell run-as com.termux test -x /data/user/0/com.termux/files/usr/bin/bash
             adb shell run-as com.termux sh -c 'PREFIX=/data/user/0/com.termux/files/usr; export LD_LIBRARY_PATH="$PREFIX/lib"; export PATH="$PREFIX/bin:$PREFIX/bin/applets"; "$PREFIX/bin/bash" -c "echo TERMUX_SHELL_OK"' | grep -F 'TERMUX_SHELL_OK'
 
