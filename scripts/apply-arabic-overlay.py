@@ -277,7 +277,7 @@ for module, xml_content in extra_overlays.items():
     source_map = {
         match.group(1): match.group(2)
         for match in re.finditer(
-            r'<string\\s+name="([^"]+)"[^>]*>(.*?)</string>', source_text, re.DOTALL
+            r'<string\s+name="([^"]+)"[^>]*>(.*?)</string>', source_text, re.DOTALL
         )
     }
     module_names = [item.attrib.get("name") for item in module_overlay.findall("string")]
