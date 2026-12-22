@@ -138,6 +138,14 @@ ar.mkdir(parents=True, exist_ok=True)
     <string name="termux_terminal_view_terminal_margin_adjustment_title">ضبط هوامش الطرفية</string>
     <string name="termux_terminal_view_terminal_margin_adjustment_off">سيتم إيقاف ضبط هوامش الطرفية.</string>
     <string name="termux_terminal_view_terminal_margin_adjustment_on">سيتم تفعيل ضبط الهوامش لمحاولة حل مشكلة تغطية لوحة المفاتيح لبعض أزرار الطرفية. أوقفه إذا تسبب في وميض الشاشة. (افتراضي)</string>
+    <string name="termux_api_preferences_title">إعدادات Termux:API</string>
+    <string name="termux_api_preferences_summary">إعدادات إضافة Termux:API</string>
+    <string name="termux_float_preferences_title">إعدادات Termux:Float</string>
+    <string name="termux_float_preferences_summary">إعدادات إضافة Termux:Float</string>
+    <string name="termux_tasker_preferences_title">إعدادات Termux:Tasker</string>
+    <string name="termux_tasker_preferences_summary">إعدادات إضافة Termux:Tasker</string>
+    <string name="termux_widget_preferences_title">إعدادات Termux:Widget</string>
+    <string name="termux_widget_preferences_summary">إعدادات إضافة Termux:Widget</string>
 </resources>
 """, encoding="utf-8")
 # Validate the generated XML and ensure every translated key exists upstream.
