@@ -4,6 +4,7 @@ Run these tests on the target Samsung Galaxy S8 (SM-G950U, Android 9) after buil
 
 ## Installation
 - [ ] APK installs without changing Android security settings beyond the normal user-approved install flow.
+- [ ] If official Termux is present, confirm the package-signature conflict is handled without deleting user data.
 - [ ] App launches without crashing.
 - [ ] Arabic navigation and terminal input render correctly.
 
@@ -20,6 +21,9 @@ Run these tests on the target Samsung Galaxy S8 (SM-G950U, Android 9) after buil
 - [ ] A Python script can be created and executed.
 - [ ] `pkg install git` and `git --version` work.
 - [ ] `git clone` can clone a public repository.
+- [ ] `pkg install openssh` installs the SSH client.
+- [ ] `ssh -V` reports the installed OpenSSH version.
+- [ ] Arabic text input, copy/paste, and common keyboard extra keys work.
 
 ## Release gate
 Do not label the app as ready or publish an APK until the tests above pass on a physical Android 9 device. Record device ABI, build variant, tested repository mirrors, and known limitations with each release.
