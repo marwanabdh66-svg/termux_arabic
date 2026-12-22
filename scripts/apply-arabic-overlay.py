@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Apply a conservative Arabic brand overlay to a checked-out Termux source tree."""
 from pathlib import Path
+import re
 import sys
+import xml.etree.ElementTree as ET
 
 root = Path(sys.argv[1]).resolve()
 gradle = root / "app/build.gradle"
@@ -107,5 +109,16 @@ ar.mkdir(parents=True, exist_ok=True)
     <string name="donate_preference_title">دعم المشروع</string>
 </resources>
 """, encoding="utf-8")
+# Validate the generated XML and ensure every translated key exists upstream.
+try:
+    overlay_root = ET.parse(ar / "strings.xml").getroot()
+except ET.ParseError as exc:
+    raise SystemExit(f"ملف الترجمة العربية غير صالح XML: {exc}")
+upstream_keys = set(re.findall(r'<string\s+name="([^"]+)"', s))
+overlay_keys = {item.attrib.get("name") for item in overlay_root.findall("string")}
+unknown_keys = sorted(key for key in overlay_keys if key not in upstream_keys)
+if unknown_keys:
+    raise SystemExit("مفاتيح ترجمة غير موجودة في المصدر: " + ", ".join(unknown_keys))
+print(f"تم التحقق من XML ومن {len(overlay_keys)} مفتاح ترجمة عربية.")
 print("تم تطبيق اسم التطبيق وترجمة مجموعة من الأوامر الأساسية.")
 print("بقية النصوص غير المترجمة ستظهر بلغة المصدر حتى تكتمل ترجمتها.")
