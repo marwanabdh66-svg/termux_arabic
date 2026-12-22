@@ -89,6 +89,14 @@ jobs:
             sleep 15
             adb shell pidof com.termux
             adb shell dumpsys activity activities | grep -F 'com.termux/.app.TermuxActivity'
+            for attempt in $(seq 1 60); do
+              if adb shell run-as com.termux test -x /data/user/0/com.termux/files/usr/bin/bash >/dev/null 2>&1; then
+                break
+              fi
+              sleep 2
+            done
+            adb shell run-as com.termux test -x /data/user/0/com.termux/files/usr/bin/bash
+            adb shell run-as com.termux sh -c 'PREFIX=/data/user/0/com.termux/files/usr; export LD_LIBRARY_PATH="$PREFIX/lib"; export PATH="$PREFIX/bin:$PREFIX/bin/applets"; "$PREFIX/bin/bash" -c "echo TERMUX_SHELL_OK"' | grep -F 'TERMUX_SHELL_OK'
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
