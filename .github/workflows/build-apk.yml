@@ -55,6 +55,7 @@ jobs:
           set -Eeuo pipefail
           APK="$(find upstream/termux-app/app/build/outputs/apk -type f -name '*.apk' -print -quit)"
           test -n "$APK"
+          echo "TERMUX_APK_PATH=$APK" >> "$GITHUB_ENV"
           AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
           APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
           "$AAPT" dump badging "$APK" > /tmp/termux-arabic-badging.txt
@@ -64,6 +65,22 @@ jobs:
           unzip -tq "$APK"
           unzip -Z1 "$APK" | grep -Fx 'lib/arm64-v8a/libtermux-bootstrap.so'
           unzip -Z1 "$APK" | grep -Fx 'lib/armeabi-v7a/libtermux-bootstrap.so'
+
+      - name: Android 9 emulator launch test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 28
+          arch: x86_64
+          target: default
+          profile: pixel_2
+          disable-animations: true
+          script: |
+            set -Eeuo pipefail
+            adb install "$TERMUX_APK_PATH"
+            adb shell am start -n com.termux/.app.TermuxActivity
+            sleep 15
+            adb shell pidof com.termux
+            adb shell dumpsys activity activities | grep -F 'com.termux/.app.TermuxActivity'
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
