@@ -145,10 +145,14 @@ try:
 except ET.ParseError as exc:
     raise SystemExit(f"ملف الترجمة العربية غير صالح XML: {exc}")
 upstream_keys = set(re.findall(r'<string\s+name="([^"]+)"', s))
-overlay_keys = {item.attrib.get("name") for item in overlay_root.findall("string")}
+overlay_names = [item.attrib.get("name") for item in overlay_root.findall("string")]
+duplicates = sorted({key for key in overlay_names if overlay_names.count(key) > 1})
+if duplicates:
+    raise SystemExit("مفاتيح ترجمة مكررة: " + ", ".join(duplicates))
+overlay_keys = set(overlay_names)
 unknown_keys = sorted(key for key in overlay_keys if key not in upstream_keys)
 if unknown_keys:
     raise SystemExit("مفاتيح ترجمة غير موجودة في المصدر: " + ", ".join(unknown_keys))
-print(f"تم التحقق من XML ومن {len(overlay_keys)} مفتاح ترجمة عربية.")
+print(f"تم التحقق من XML ومن {len(overlay_keys)} مفتاح ترجمة عربية دون تكرار.")
 print("تم تطبيق اسم التطبيق وترجمة مجموعة من الأوامر الأساسية.")
 print("بقية النصوص غير المترجمة ستظهر بلغة المصدر حتى تكتمل ترجمتها.")
